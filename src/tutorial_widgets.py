@@ -96,6 +96,21 @@ class ExtensionWidget(SettingsWidget):
         lbl1.linkActivated.connect(aqt.utils.openLink)
         self.lyt.addWidget(lbl1)
 
+        # Connection setup instructions
+        lbl_setup = QLabel(
+            "<b>Enabling the Connection</b><br><br>"
+            "After installing the browser extension, you need to enable the connection to Anki:<br>"
+            "<ol>"
+            "<li>Open the Migaku Browser Extension</li>"
+            "<li>Go to the Card Creator screen</li>"
+            "<li>Click the settings cog icon</li>"
+            "<li>Scroll to the bottom of the settings</li>"
+            "<li>Toggle <b>\"Send to Anki\"</b> to enable the connection</li>"
+            "</ol>"
+        )
+        lbl_setup.setWordWrap(True)
+        self.lyt.addWidget(lbl_setup)
+
         # Information on changing port
         self.custom_port_hr = self.add_label("<hr>")
         self.custom_port_info = self.add_label(
